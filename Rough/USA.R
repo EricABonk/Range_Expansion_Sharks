@@ -11,7 +11,9 @@ x<-vctrs::vec_c(x,y)
 x<-vctrs::vec_c(x,z)
 x <-x%>% filter(!Latitude%in% c("NA", NA))
 
-
+d <- x %>%
+  group_by(Year) %>%
+  summarise(Bites = n(), .groups = "drop")
 
 
 #Good model
